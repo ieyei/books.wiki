@@ -6,6 +6,7 @@ PUT people
 GET _cat/indices
 
 # document 추가	
+```
 DELETE people
 
 PUT people
@@ -42,9 +43,10 @@ POST /people/_doc
   "uid": 3,
   "modified-date": "2019/08/27"
 }
-
+```
 
 # 검색
+```
 GET /people/_search
 {
   "query": { "match_all": {} },
@@ -62,8 +64,10 @@ GET /people/_search
 {
   "query": { "match": { "tags": "편집" } }
 }
+```
 
 # like 검색
+```
 GET /people/_search
 {
     "query": {
@@ -74,4 +78,4 @@ GET /people/_search
         }
     }
 }
-	
+```	
