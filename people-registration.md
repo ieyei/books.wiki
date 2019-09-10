@@ -9,60 +9,114 @@ GET _cat/indices
 ```
 DELETE people
 
-PUT people
+PUT /people
+ {
+    "mappings" : {
+      "properties" : {
+        "modifiedDate" : {
+          "type" : "date"
+        },
+        "personComments" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "personEmail" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "personNickname" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "personSns" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "personTags" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        }
+      }
+    }
+  }
 
-POST /people/_doc
+
+POST /people/_doc/1
 {
-  "email": "abc@google.com",	
-  "name": "gildong",
-  "tags": ["그림","글","편집"],
-  "conts":  "ES는 검색 엔진으로서 다양한 검색 방법을 제공",
-  "sns": ["kakao.com/abc", "facebook.com/abc"],
-  "uid": 1,
-  "modified-date": "2019/08/29"
+  "personEmail": "abc@gmail.com",
+  "personNickname": "비빔밥",
+  "personComments": "Once you have a cluster up and running, you’re ready to index some data. There are a variety of ingest options for Elasticsearch, but in the end they all do the same thing: put JSON documents into an Elasticsearch index.",
+  "personTags": ["food", "elasticsearch"],
+  "personSns": "abc@facebook.com",
+  "modifiedDate": "2019-09-10T12:10:30Z"
 }
 
-POST /people/_doc
+POST /people/_doc/2
 {
-  "email": "def@google.com",	
-  "name": "ho hong",
-  "tags": ["그림","글"],
-  "conts":  "it rains a lot today",
-  "sns": ["kakao.com/def", "facebook.com/def"],
-  "uid": 2,
-  "modified-date": "2019/08/28"
-}
-
-POST /people/_doc
-{
-  "email": "kkk@google.com",	
-  "name": "kk gildong",
-  "tags": "출판",
-  "conts":  "It's hot today",
-  "sns": ["kakao.com/kkk", "facebook.com/kkk"],
-  "uid": 3,
-  "modified-date": "2019/08/27"
+  "personEmail": "bcd@gmail.com",
+  "personNickname": "paper",
+  "personComments": "I didn't realize we had to write each answer on a new sheet of paper. The parcel had only been loosely wrapped, and the paper had come off. Have you got a scrap of paper I could write on? He rifled through the papers on the desk, but couldn't find the photographs. The leaflets will be printed on recycled paper. Elasticsearch",
+  "personTags": ["paper", "elasticsearch"],
+  "personSns": "bcd@facebook.com",
+  "modifiedDate": "2019-09-11T12:10:30Z"
 }
 ```
 
 # 검색
 ```
-GET /people/_search
+- 본문 검색
+POST /people/_search
 {
-  "query": { "match_all": {} },
-  "sort": [
-    { "uid": "desc" }
-  ]
+    "query": {
+        "match_phrase" : {
+            "personComments" : "have a cluster up and running"
+        }
+    }
 }
 
-GET /people/_search
+- tag 검색
+GET people/_search
 {
-  "query": { "match": { "name": "ho" } }
+  "query": {
+    "match": {
+      "personTags": "paper" 
+    }
+  }
 }
 
-GET /people/_search
+- email 검색
+GET people/_search
 {
-  "query": { "match": { "tags": "편집" } }
+  "query": {
+    "term": {
+      "personEmail.keyword": "abc@gmail.com"
+    }
+  }
 }
 ```
 
@@ -72,8 +126,8 @@ GET /people/_search
 {
     "query": {
         "wildcard": {
-            "conts": {
-                "value": "*rain*"
+            "personComments": {
+                "value": "*lastic*"
             }
         }
     }
