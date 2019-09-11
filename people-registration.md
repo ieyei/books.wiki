@@ -89,6 +89,18 @@ POST /people/_doc/2
 
 # 검색
 ```
+- 화면 조회(본문검색 + 태그)
+GET people/_search
+{
+  "query": {
+    "multi_match": {
+      "query": "elasticsearch", 
+      "fields": ["personComments","personTags"] 
+    }
+  }
+}
+
+- 아래는 참조
 - 본문 검색
 POST /people/_search
 {
