@@ -90,6 +90,7 @@ POST /people/_doc/2
 # 검색
 ```
 - 화면 조회(본문검색 + 태그)
+- query 항목의 "elasticsearch"는 검색어
 GET people/_search
 {
   "query": {
