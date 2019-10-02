@@ -146,3 +146,17 @@ GET /people/_search
     }
 }
 ```	
+
+# paging
+```
+# the following request gets hits 11 through 20
+GET /bank/_search
+{
+  "query": { "match_all": {} },
+  "sort": [
+    { "account_number": "asc" }
+  ],
+  "from": 11,
+  "size": 10
+}
+```
